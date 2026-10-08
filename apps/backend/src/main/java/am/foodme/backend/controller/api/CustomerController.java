@@ -4,6 +4,8 @@ import am.foodme.backend.dto.CustomerProfileDto;
 import am.foodme.backend.dto.OrderDto;
 import am.foodme.backend.dto.OrderListResponseDto;
 import am.foodme.backend.dto.OrderReviewRequestDto;
+import am.foodme.backend.dto.PromoApplyRequestDto;
+import am.foodme.backend.dto.PromoApplyResponseDto;
 import org.springframework.web.bind.annotation.RequestBody;
 import am.foodme.backend.service.CustomerAuthService;
 import am.foodme.backend.service.OrderService;
@@ -51,5 +53,10 @@ public class CustomerController {
     public OrderDto reviewOrder(Authentication authentication, @PathVariable String number,
                                 @RequestBody OrderReviewRequestDto request) {
         return orderService.reviewForCustomer(number, authentication.getName(), request);
+    }
+
+    @PostMapping("/promo/apply")
+    public PromoApplyResponseDto applyPromo(@RequestBody PromoApplyRequestDto request, Authentication authentication) {
+        return orderService.applyPromo(request, authentication.getName());
     }
 }
