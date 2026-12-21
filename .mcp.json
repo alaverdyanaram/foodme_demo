@@ -19,6 +19,22 @@
     "playwright": {
       "command": "npx",
       "args": ["@playwright/mcp@latest"]
+    },
+	  "glitchtip": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-glitchtip"
+      ],
+      "env": {
+        "GLITCHTIP_TOKEN": "${GLITCHTIP_TOKEN}",
+        "GLITCHTIP_ORGANIZATION": "foodme",
+        "GLITCHTIP_BASE_URL": "https://app.glitchtip.com"
+      }
+    },
+    "grafana": {
+      "type": "http",
+      "url": "https://foodme-alaverdyanaram.onrender.com/mcp"
     }
   }
 }
